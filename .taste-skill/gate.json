@@ -1,0 +1,517 @@
+{
+ "start": "2026-12-03T04:00:17.035Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-03T04:09:37.072Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 13,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T04:13:43.661Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T04:19:31.768Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "url": null,
+  "root": "out",
+  "kind": "software",
+  "category": "AI/ML engineering and data science",
+  "primary": "Send a message",
+  "rounds": 3,
+  "start": "2026-12-03T04:00:17.035Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "82b0a55955cdb91f:915af1cf",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "53611c86351ca52c",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > form.form.span-6 > div.btn-row > button.btn.btn--primary \"Send a message\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > form.form.span-6 > div.btn-row > button.btn.btn--primary \"Send a message\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#experience \"Experience since 2020\"",
+    "msg": "pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#experience \"Experience since 2020\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#projects / section#how",
+    "msg": "408px between these sections, +88% against the median 217px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#projects / section#how"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#how / section#experience",
+    "msg": "467px between these sections, +116% against the median 217px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#how / section#experience"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "overlap-text",
+    "where": "div.stage.stage--fade-b > div.at-corner.to-edge > div.ui.ui-doc > aside.ui-doc__note.ui-panel \"Responsible AI Reviewed with compliance \"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"Applied disparate impact analy\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-corner.to-edge > div.ui.ui-doc > article.ui-doc__page > div.ui-doc__text:nth-of-type(6) \"Deployed serverless components on AWS La\"",
+    "msg": "cut 4px at the bottom by the overflow of section#experience > div.wrap > div.grid.grid--top > div.frame.frame--split: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#why > div.wrap > p.mo-wh__text \"Most AI pilots stall before anyone depen\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#how \"My delivery process, end to end Data and\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#how > div.wrap.mo-pc__grid \"My delivery process, end to end Data and\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#experience \"Experience since 2020\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "dark-ground",
+    "where": "section#how > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame",
+    "msg": "the ground behind the UI is only 1.1:1 lighter than its card (1.0% against 0.4% luminance; needs 3:1) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > h3 \"AI agents and retrieval, built and trace\"",
+    "msg": "\"AI agents and retrieval, built and traced\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.at-corner.to-edge > div.ui.ui-doc > article.ui-doc__page > div.ui-doc__text:nth-of-type(3) \"Applied disparate impact analysis and st\"",
+    "msg": "10 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"Applied disparate impact\" in #242b34 on #1b1718 at 1.24:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#pipeline",
+    "msg": "186px between these sections, -38% against the median 301px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#projects / section#how",
+    "msg": "479px between these sections, +59% against the median 301px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#experience / section#faq",
+    "msg": "460px between these sections, +35% against the median 341px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#contact-form",
+    "msg": "215px between these sections, -28% against the median 301px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#contact-form / footer#contact",
+    "msg": "386px between these sections, +28% against the median 301px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"Adarsh Gorremuchu\"",
+    "msg": "\"Adarsh Gorremuchu\" opens a section headed \"AI/ML engineer and data scientist\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 148); 61 words a screen across the page (546 words in 9 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary \"Download my resume\"",
+    "msg": "the button \"Download my resume\" (#181b22) stands only 1.04:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "effect-kind",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > canvas.fx-canvas:nth-of-type(1)",
+    "msg": "particle code or heavy canvas 2D drawing on a software page (12202 shapes a second): check it is a deliberate scene",
+    "fix": "keep particles to the one big scene, or take them off",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "loop-cycle",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual.mo-pc__visual--lit:nth-of-type(4) > div.ui.ui-panel",
+    "msg": "a fragment loop of 1.0 s: under the 2.5-4 s cycle, it reads as blinking",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#experience \"Experience since 2020\"",
+    "msg": "36% of the section is empty: 224px under its last (li:nth-of-type(4)), 5% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"send a message\"",
+    "msg": "\"send a message\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#experience \"Experience since 2020AI/ML Engineer and \"",
+    "msg": "the content fills 48.9% of the section's height (440 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Data and goals, scoped with stakeholders\"",
+    "msg": "4 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"AI agents and retrieval, built a\", \"Data science checks before relea\", \"Engineering handover after launc\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.at-corner.to-edge > div.ui.ui-doc > aside.ui-doc__note.ui-panel > div.ui-doc__msg \"Reviewed with compliance and legal befor\"",
+    "msg": "inside div.ui.ui-doc, a box sits on the mock's own text and hides it mid-line (\"AI/ML Engineer and Data Scient\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-apps__list > li.ui-app:nth-of-type(1) > span.ui-app__text > span.ui-app__sub \"Sprints and the backlog\"",
+    "msg": "cut 5px at the top by the overflow of div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual.mo-pc__visual--lit: a fragment run out through its panel's edge (inside a held section or scroll scene, whose motion --quick does not check) (and 4 more like it: \"Incoming request\", \"~/infra\", \"$\", \"terraform apply\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-apps__list > li.ui-app:nth-of-type(3) > span.ui-app__text > span.ui-app__sub \"Code review\"",
+    "msg": "cut 13px at the bottom by the overflow of div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual.mo-pc__visual--lit: a fragment run out through its panel's edge (inside a held section or scroll scene, whose motion --quick does not check) (and 3 more like it: \"Evaluation checks and tr\", \"Resources\", \"4 deployed\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-corner.to-edge > div.ui.ui-doc > aside.ui-doc__note.ui-panel > div.ui-doc__where \"Ampcus Inc, since June 2025\"",
+    "msg": "cut 13px at the bottom by the overflow of section#experience > div.wrap > div.grid.grid--top > div.frame.frame--split: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#projects \"AI and data projects\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#how \"My delivery process, end to end\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 124,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > form.form.span-6 > div.btn-row > button.btn.btn--primary \"Send a message\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > form.form.span-6 > div.btn-row > button.btn.btn--primary \"Send a message\""
+   ],
+   "reason": "no page code observes or animates this button; its only colour transition is the kit's own button hover (motion.css), which the checker's resting pointer starts as the form scrolls under it"
+  },
+  {
+   "check": "no-visual",
+   "where": "section#experience \"Experience since 2020\"",
+   "msg": "pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#experience \"Experience since 2020\""
+   ],
+   "reason": "phone only: the drawn resume page is a 342px wide strip under the four rows so the section stays one phone screen; at 25% coverage it runs into a second screen and opens a 600px gap (tried 72%, 150%); desktop and tablet pass"
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#projects / section#how",
+   "msg": "408px between these sections, +88% against the median 217px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#projects / section#how"
+   ],
+   "reason": "phone only: the gap is the pinned-chapters moment's own rest layout (moment.css, height at least its steps); every section still starts on a whole screen and no neighbour shows"
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#how / section#experience",
+   "msg": "467px between these sections, +116% against the median 217px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#how / section#experience"
+   ],
+   "reason": "phone only: the pinned-chapters moment rests at two screens on a phone so the sections stay on the screen grid; its four steps fill 1218 of 1688px, the rest is its bottom air"
+  }
+ ],
+ "warnCount": 31,
+ "at": "2026-12-03T04:19:31.768Z"
+}

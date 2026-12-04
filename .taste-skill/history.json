@@ -1,0 +1,42 @@
+{
+  "palettes": [
+    "cool-grey-cobalt",
+    "cool-grey-cobalt",
+    "blue-black-cornflower"
+  ],
+  "types": [
+    "instrument",
+    "newsreader",
+    "familjen"
+  ],
+  "dealt": [
+    "instrument",
+    "newsreader",
+    "manrope",
+    "familjen",
+    "outfit",
+    "host"
+  ],
+  "moments": [
+    {
+      "id": "picture-develops",
+      "at": "2026-12-03T01:05:58.205Z",
+      "seed": "cfd3ae29"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-03T01:05:58.205Z",
+      "seed": "cfd3ae29"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-03T01:06:29.036Z",
+      "seed": "a470eb4d"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-03T01:06:29.036Z",
+      "seed": "a470eb4d"
+    }
+  ]
+}

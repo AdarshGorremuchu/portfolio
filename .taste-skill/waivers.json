@@ -1,0 +1,22 @@
+[
+ {
+  "check": "scroll-reveal",
+  "target": "form.form.span-6 > div.btn-row > button.btn.btn--primary",
+  "reason": "no page code observes or animates this button; its only colour transition is the kit's own button hover (motion.css), which the checker's resting pointer starts as the form scrolls under it"
+ },
+ {
+  "check": "no-visual",
+  "target": "section#experience",
+  "reason": "phone only: the drawn resume page is a 342px wide strip under the four rows so the section stays one phone screen; at 25% coverage it runs into a second screen and opens a 600px gap (tried 72%, 150%); desktop and tablet pass"
+ },
+ {
+  "check": "section-gaps",
+  "target": "section#projects / section#how",
+  "reason": "phone only: the gap is the pinned-chapters moment's own rest layout (moment.css, height at least its steps); every section still starts on a whole screen and no neighbour shows"
+ },
+ {
+  "check": "section-gaps",
+  "target": "section#how / section#experience",
+  "reason": "phone only: the pinned-chapters moment rests at two screens on a phone so the sections stay on the screen grid; its four steps fill 1218 of 1688px, the rest is its bottom air"
+ }
+]
