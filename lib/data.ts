@@ -35,8 +35,6 @@ export const hero = {
   lead:
     "I take AI projects from the first stakeholder call to production: agent workflows, retrieval systems and the models behind them, tested for accuracy and fairness.",
   secondary: "Download my resume",
-  floatRow: ["Current role", "In production"],
-  floatTitle: "Analysis turnaround down 35% with automated classification and summarization",
 };
 
 /** The x factor under the hero: the agent system as a live diagram, pulses running along it. */

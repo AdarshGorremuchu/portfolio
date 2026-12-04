@@ -214,10 +214,6 @@ export default function Home() {
             </div>
             <div className="hero__media span-6 start-7" data-particles="" data-fx="grid-pulse" data-fx-seed="7" data-fx-params='{"cell":40,"pulses":8,"glow":0.85,"calm":0.2}'>
               <img src="/headshot.webp" alt="Adarsh Gorremuchu, portrait" style={{ "--ly-pos": "50% 30%" } as Vars} fetchPriority="high" data-source="client" data-subject="portrait of Adarsh Gorremuchu" />
-              <div className="ly-float">
-                <div className="ly-float__row"><span>{hero.floatRow[0]}</span><span>{hero.floatRow[1]}</span></div>
-                <div className="ly-float__title">{hero.floatTitle}</div>
-              </div>
             </div>
           </div></div>
         </section>

@@ -52,7 +52,6 @@ main > section.section:not(.ground-surface):not(.hero) { background: transparent
 .hero__media[data-particles] > img { transition: opacity 1.2s cubic-bezier(.22,1,.36,1); }
 .hero__media.has-particles > img { opacity: .14; }
 .hero__media .particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero__media .ly-float { z-index: 2; }
 
 /* ---- the live pipeline ---- */
 #pipeline .frame--band { height: 460px; padding: var(--s-5); background: color-mix(in oklab, var(--surface) 88%, transparent); border-radius: var(--r-lg); border: 1px solid var(--line); }
