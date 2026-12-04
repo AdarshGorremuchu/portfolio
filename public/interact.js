@@ -34,3 +34,30 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   }, { passive: true });
 }
+
+// 3. pause motion (WCAG 2.2.2): stops the data rain and the looping visuals (the hero grid, the
+//    pipeline pulses, the process fragments) through their own pause buttons; remembered per visitor.
+const toggle = document.querySelector('[data-motion-toggle]');
+if (toggle) {
+  const root = document.documentElement;
+  const label = toggle.querySelector('[data-motion-label]');
+  let ours = [];
+  const set = (paused, save) => {
+    root.classList.toggle('motion-paused', paused);
+    toggle.setAttribute('aria-pressed', String(paused));
+    if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
+    if (paused) {
+      ours = [...document.querySelectorAll('.loop-pause')].filter((b) => !b.classList.contains('is-paused'));
+      ours.forEach((b) => b.click());
+    } else {
+      ours.forEach((b) => { if (b.classList.contains('is-paused')) b.click(); });
+      ours = [];
+    }
+    dispatchEvent(new CustomEvent('motionchange', { detail: { paused } }));
+    if (save) { try { localStorage.setItem('motion-paused', paused ? '1' : '0'); } catch { /* storage blocked */ } }
+  };
+  toggle.addEventListener('click', () => set(!root.classList.contains('motion-paused'), true));
+  let saved = null;
+  try { saved = localStorage.getItem('motion-paused'); } catch { /* storage blocked */ }
+  if (saved === '1') setTimeout(() => set(true, false), 1200);   // after the kit has mounted its loops
+}

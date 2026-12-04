@@ -29,3 +29,17 @@ fights the Taste kit's scripts ("Hydration failed"). The built page ships no Rea
 - No company or client names anywhere on the page (employers, clients, programs, product names).
   The M.S. at George Mason University stays. The resume PDF may keep names.
 - No dashes inside sentences in copy; ranges read "70 to 85%".
+
+## Security and compliance
+
+- `vercel.json` sends the security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy,
+  Permissions-Policy, COOP) and `noindex` on `/resume.pdf`. `scripts/serve.mjs` sends the same headers
+  locally. The CSP allows inline scripts only by SHA-256 hash: `scripts/unwrap.mjs` fails the build
+  if an inline script is added or edited without updating the hash in `vercel.json`.
+- No third parties at runtime except Formspree (the contact form): fonts are self-hosted in
+  `public/fonts`, no analytics, no cookies. Keep it that way, or update `pages/privacy.tsx` and the CSP.
+- The form has a `_gotcha` honeypot field for Formspree spam filtering.
+- "Pause motion" (bottom left) pauses the rain and the kit's loops (WCAG 2.2.2); reduced motion is
+  honoured everywhere. Last axe-core scan (WCAG 2.2 AA): no violations.
+- `npm audit` still lists Next.js 14.2.35 advisories that need Next 16; they cover Next's server
+  features (image optimizer, RSC, rewrites), which a static export never runs. Accepted risk.

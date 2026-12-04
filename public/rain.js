@@ -95,7 +95,9 @@ if (ctx) {
     if (now - last >= 33) { draw(dt); last = now; }
     loop();
   }
-  function loop() { if (!raf && !document.hidden && !reduced) raf = requestAnimationFrame(frame); }
+  const paused = () => document.documentElement.classList.contains('motion-paused');
+  function loop() { if (!raf && !document.hidden && !reduced && !paused()) raf = requestAnimationFrame(frame); }
+  addEventListener('motionchange', () => { last = performance.now(); loop(); });
 
   addEventListener('resize', () => { resize(); if (reduced) draw(0); });
   if (fine) addEventListener('pointermove', (e) => { pointer.tx = e.clientX; pointer.ty = e.clientY; if (pointer.x < -1e3) { pointer.x = e.clientX; pointer.y = e.clientY; } }, { passive: true });

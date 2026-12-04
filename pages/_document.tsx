@@ -114,6 +114,24 @@ main > section.section:not(.ground-surface):not(.hero) { background: transparent
 }
 :is(.case, .proj, .skill, #contact-form .form):hover::before, :is(.case, .proj, .skill):hover::after { opacity: 1; }
 
+/* ---- motion toggle (WCAG 2.2.2: moving background content can be paused) ---- */
+.motion-toggle { position: fixed; left: 16px; bottom: calc(16px + var(--bar, 0px)); z-index: 9; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 88%, transparent); color: var(--ink); font: 500 13px/1 var(--font-mono); cursor: pointer; }
+.motion-toggle:hover { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+.motion-toggle .mt-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+html.motion-paused .motion-toggle .mt-dot { background: var(--muted); }
+html.motion-paused .rain { opacity: .35; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---- privacy page ---- */
+.legal__body { max-width: 720px; display: grid; gap: var(--s-4); }
+.legal__body h1 { font: var(--display-weight) clamp(40px, 5vw, 64px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+.legal__body h2 { font: 500 var(--t-card)/1.3 var(--font-text); margin-top: var(--s-5); }
+.legal__body a:not(.link) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.legal__date { color: var(--muted); font: 400 14px/1.5 var(--font-mono); }
+.legal__back { margin-top: var(--s-6); }
+main > section.legal { padding-top: 160px; }
+.link-inline { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---- experience ---- */
 .roles { list-style: none; margin: 0; padding: 0; }
 .role { padding-block: var(--s-6); border-top: 1px solid var(--line); }
@@ -171,12 +189,7 @@ export default function Document() {
         <meta name="page-type" content="service" />
         <meta name="theme-color" content="#0a0d14" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="stylesheet" href="/fonts/fonts.css" />
         <link rel="stylesheet" href="/assets/system.css" />
         <link rel="stylesheet" href="/assets/ui/cards.css" />
         <link rel="stylesheet" href="/assets/motion/motion.css" />
@@ -202,9 +215,10 @@ export default function Document() {
       </Head>
       <body>
         <canvas className="rain" aria-hidden="true" />
+        <button className="motion-toggle" type="button" aria-pressed="false" data-motion-toggle=""><span className="mt-dot" aria-hidden="true" /><span data-motion-label="">Pause motion</span></button>
         <Main />
         <nav className="actionbar" aria-label="Quick actions">
-          <a className="btn btn--primary" href="#contact-form">Send a message</a>
+          <a className="btn btn--primary" href="/#contact-form">Send a message</a>
         </nav>
         <NextScript />
         <script type="module" src="/assets/system.js" />

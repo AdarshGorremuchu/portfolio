@@ -60,3 +60,8 @@ Waivers, each with its reason, are in `.taste-skill/waivers.json`.
 The form posts to the same Formspree endpoint as the first site. To ship, point Vercel at this
 folder (build `npm run build`, output `out`) or push it over the old repository once you are happy
 with it.
+
+## Security
+
+See the Security and compliance section of `CLAUDE.md`: headers and CSP in `vercel.json`, a
+build-time CSP hash check, self-hosted fonts, a privacy page at `/privacy/`, and a motion pause.

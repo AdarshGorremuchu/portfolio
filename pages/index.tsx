@@ -243,7 +243,7 @@ export default function Home() {
         <section className="section statement" id="why" data-moment="word-highlight" aria-label={statement.label}>
           <div className="wrap">
             <p className="t-label">{statement.label}</p>
-            <p className="mo-wh__text">{statement.before} <strong>{statement.strong}</strong> {statement.after}</p>
+            <h2 className="mo-wh__text">{statement.before} <strong>{statement.strong}</strong> {statement.after}</h2>
           </div>
         </section>
 
@@ -422,9 +422,10 @@ export default function Home() {
                 <div className="field field--full"><label htmlFor="f-msg">The role or the problem</label>
                   <textarea id="f-msg" name="message" rows={5} required aria-describedby="f-msg-err" />
                   <p className="field__error" id="f-msg-err" hidden>Write a few lines about the role or the problem.</p></div>
+                <div className="hp" aria-hidden="true"><label htmlFor="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></div>
                 <div className="btn-row"><button className="btn btn--primary" type="submit">{site.mainAction}</button></div>
                 <p className="form__status" role="status" data-form-status />
-                <p className="t-small">{message.after}</p>
+                <p className="t-small">{message.after} Your message is handled as the <a className="link-inline" href="/privacy/">privacy notice</a> says.</p>
               </form>
             </div>
           </div>
@@ -450,7 +451,7 @@ export default function Home() {
               </ul></div>
             </div>
             <div className="footer__legal">
-              <span>&copy; 2026 {site.name}</span>
+              <span>&copy; 2026 {site.name} &nbsp; <a href="/privacy/">Privacy</a></span>
               <span>{footer.trademark}</span>
             </div>
           </div>
